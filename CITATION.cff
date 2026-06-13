@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article."
+title: "MATLAB code for Nullifying Jammer Effects in RIS-Assisted GNSS-Free Drone Localisation"
+type: software
+authors:
+  - family-names: Meles
+    given-names: Mehari
+  - family-names: Rajasekaran
+    given-names: Akash
+  - family-names: Virrankoski
+    given-names: Reino
+  - family-names: Jantti
+    given-names: Riku
+repository-code: "https://github.com/Meharibel/Nullifying-Jammer-Effects-in-RIS-Assisted-GNSS-Free-Drone-Localisation"
+preferred-citation:
+  type: article
+  title: "Nullifying Jammer Effects in RIS-Assisted GNSS-Free Drone Localisation"
+  authors:
+    - family-names: Meles
+      given-names: Mehari
+    - family-names: Rajasekaran
+      given-names: Akash
+    - family-names: Virrankoski
+      given-names: Reino
+    - family-names: Jantti
+      given-names: Riku
+  journal: "Electronics Letters"
+  volume: 61
+  issue: 1
+  date-published: 2025-07-24
+  doi: "10.1049/ell2.70368"

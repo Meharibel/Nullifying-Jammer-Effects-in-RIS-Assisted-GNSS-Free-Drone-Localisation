@@ -1,0 +1,5 @@
+*.asv
+*.m~
+profile_results/
+slprj/
+codegen/
