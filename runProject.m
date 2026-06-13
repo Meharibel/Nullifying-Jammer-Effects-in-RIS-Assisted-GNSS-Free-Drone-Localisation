@@ -1,4 +1,4 @@
-%RUNPROJECT Configure paths and execute the unchanged research script.
+%RUNPROJECT Configure paths and execute the structured research script.
 
 repositoryRoot = fileparts(mfilename("fullpath"));
 addpath(fullfile(repositoryRoot, "code"));

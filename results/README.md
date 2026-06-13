@@ -1,13 +1,10 @@
 # Results
 
-`figures/interference_nulling_probability.png` is the original result image
-provided with the research files. Its bytes were preserved exactly.
+- `data/Jammin_Result.mat` is the saved result workspace for the 144-element,
+  four-jammer-level simulation.
+- `matlab/` contains the original MATLAB `.fig` and `.eps` paper figures.
+- `figures/` contains direct MATLAB PNG exports for display on GitHub.
 
-`IET_Review_2.m` also creates:
-
-1. a convergence plot of `log(hv_norm3 ./ gv_norm3)` for the trajectory
-   positions; and
-2. an empirical CDF of the 3D position error for the jammer-power factors.
-
-Those plots are produced interactively by the unchanged MATLAB source after
-the exhaustive beam search finishes.
+Run `openPaperFigures` to open the original interactive MATLAB figures.
+Run `exportPaperFigures` to regenerate the PNG previews without changing the
+figure data or styling.

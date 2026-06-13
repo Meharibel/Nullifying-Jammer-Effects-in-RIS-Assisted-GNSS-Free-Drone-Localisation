@@ -7,3 +7,6 @@ code/lineXline.m -text
 *.mat binary
 *.png binary
 *.pdf binary
+*.fig binary
+*.eps binary
+code/original/IET_Review_2_original.m binary

@@ -2,14 +2,13 @@
 
 ## Inputs
 
-The script starts by loading fixed jammer, desired-signal, noise, and drone
-trajectory arrays. This avoids new random draws between executions.
+`IET_Review_2.m` loads the supplied jammer, desired-signal, noise, and drone
+trajectory arrays. The workflow does not call `rand`, `randn`, or replace these
+fixed samples.
 
-## Signal Model
+## Preserved Parameters
 
-The assigned settings include:
-
-| Setting | Source value |
+| Setting | Value |
 |---|---:|
 | Carrier frequency | `3.50e9` Hz |
 | Frequency shift | `10e6` Hz |
@@ -20,31 +19,24 @@ The assigned settings include:
 | Jammer location | `[-50 100 3]` |
 | RIS elements | `144` |
 | Jammer-power factors | `[0 1 2 3]` |
-| APA maximum iterations | `1000` |
+| Maximum APA iterations | `1000` |
 | APA tolerance | `1e-6` |
 
-## Optimisation
+## Beam Search
 
-For every trajectory position, RIS, and jammer-power factor, the code sweeps
-`144` candidate azimuths and `144` candidate elevations. Each candidate phase
-vector is iteratively:
-
-1. projected toward the desired channel;
-2. projected away from the jammer channel; and
-3. normalized to unit modulus.
-
-The candidate with the highest calculated SINR supplies the estimated
-azimuth and elevation.
+`findBestBeam.m` contains the original nested azimuth/elevation sweep. For
+every candidate, it applies the same alternating-projection operations,
+computes the same signal, interference, and noise powers, and retains the
+candidate only when `SINR > bestSINR`.
 
 ## 3D Localisation
 
-The selected azimuth and elevation from each of the two RIS surfaces are
-converted to direction vectors. `lineXline.m` then finds the least-squares
-intersection of the two infinite 3D lines.
+The main script converts the selected azimuth and elevation from each RIS into
+two 3D direction lines. The unchanged `lineXline.m` helper calculates their
+least-squares intersection.
 
-## Plots
+## Figures
 
-- Figure 1: logarithmic desired-to-jammer projection norm ratio.
-- Figure 2: empirical CDF of 3D position errors.
-
-The repository does not alter these plot commands or their underlying data.
+`IET_Review_2.m` creates its convergence and ECDF figures. The paper figures in
+`results/matlab` are the original MATLAB `.fig` and `.eps` artifacts. Run
+`openPaperFigures` to inspect them without recreating or restyling them.
